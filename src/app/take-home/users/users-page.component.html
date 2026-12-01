@@ -13,28 +13,7 @@
     </div>
   </header>
 
-  <div class="grid grid--2">
-    <article class="card">
-      <span class="eyebrow">Estado inicial</span>
-      <div class="list-heading">
-        <h2>Usuarios</h2>
-        <span class="pill">{{ total() }} registros</span>
-      </div>
-
-      <ul class="starter-list">
-        @for (user of users(); track user.id) {
-          <li>
-            <div>
-              <strong>{{ user.name }}</strong>
-              <span>{{ user.email }}</span>
-            </div>
-            <span class="pill">{{ user.role }}</span>
-          </li>
-        }
-      </ul>
-    </article>
-
-    <article class="card card--subtle">
+  <article class="card card--subtle">
       <span class="eyebrow">Tu implementación</span>
       <h2>Requisitos mínimos</h2>
       <ol class="checklist">
@@ -47,6 +26,149 @@
       <p class="muted">
         No se exige backend, librería visual, gestión global compleja ni una arquitectura sobredimensionada.
       </p>
+    </article>
+
+  <div class="grid grid--2">
+    <article class="card">
+      <span class="eyebrow">Estado inicial</span>
+      
+      <div class="list-heading">
+        <h2>Usuarios</h2>
+        <span class="pill">{{ total() }} registros</span>
+      </div>
+
+      <form class="user-form" [formRoot]="userForm" aria-labelledby="user-form-heading">
+        <h3 id="user-form-heading">
+          @if (editingUserId() === null) {
+            Añadir usuario
+          } @else {
+            Editar usuario
+          }
+        </h3>
+
+        <div class="form-field">
+          <label for="new-user-name">Nombre</label>
+          <input
+            id="new-user-name"
+            type="text"
+            autocomplete="name"
+            [formField]="userForm.name"
+            [attr.aria-invalid]="userForm.name().touched() && userForm.name().invalid() ? 'true' : null"
+            aria-describedby="new-user-name-error"
+          />
+          @if (userForm.name().touched() && userForm.name().invalid()) {
+            <ul class="field-errors" id="new-user-name-error">
+              @for (error of userForm.name().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="new-user-email">Correo electrónico</label>
+          <input
+            id="new-user-email"
+            type="email"
+            autocomplete="email"
+            [formField]="userForm.email"
+            [attr.aria-invalid]="userForm.email().touched() && userForm.email().invalid() ? 'true' : null"
+            aria-describedby="new-user-email-error"
+          />
+          @if (userForm.email().touched() && userForm.email().invalid()) {
+            <ul class="field-errors" id="new-user-email-error">
+              @for (error of userForm.email().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="new-user-role">Rol</label>
+          <select
+            id="new-user-role"
+            [formField]="userForm.role"
+            [attr.aria-invalid]="userForm.role().touched() && userForm.role().invalid() ? 'true' : null"
+            aria-describedby="new-user-role-error"
+          >
+            <option value="Admin">Admin</option>
+            <option value="Editor">Editor</option>
+            <option value="Viewer">Viewer</option>
+          </select>
+          @if (userForm.role().touched() && userForm.role().invalid()) {
+            <ul class="field-errors" id="new-user-role-error">
+              @for (error of userForm.role().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">
+            {{ editingUserId() === null ? 'Añadir usuario' : 'Guardar cambios' }}
+          </button>
+          @if (editingUserId() !== null) {
+            <button class="button-secondary" type="button" (click)="cancelEditing()">
+              Cancelar edición
+            </button>
+          }
+        </div>
+        <p class="form-feedback" role="status" aria-live="polite">{{ feedback() }}</p>
+      </form>
+    </article>
+
+    <article class="card">
+      <ul class="starter-list">
+        @for (user of users(); track user.id) {
+          <li>
+            <div>
+              <strong>{{ user.name }}</strong>
+              <span>{{ user.email }}</span>
+            </div>
+            <span class="pill">{{ user.role }}</span>
+            <div class="user-actions">
+              <button
+                class="button-secondary"
+                type="button"
+                [attr.aria-label]="'Editar a ' + user.name"
+                (click)="startEditing(user)"
+              >
+                Editar
+              </button>
+              <button
+                class="button-danger"
+                type="button"
+                [attr.aria-label]="'Eliminar a ' + user.name"
+                [attr.aria-expanded]="deleteCandidateId() === user.id"
+                [attr.aria-controls]="deleteCandidateId() === user.id ? 'delete-confirmation-' + user.id : null"
+                (click)="requestDelete(user.id)"
+              >
+                Eliminar
+              </button>
+            </div>
+            @if (deleteCandidateId() === user.id) {
+              <div
+                class="delete-confirmation"
+                [id]="'delete-confirmation-' + user.id"
+                role="group"
+                [attr.aria-labelledby]="'delete-confirmation-title-' + user.id"
+              >
+                <p [id]="'delete-confirmation-title-' + user.id">
+                  ¿Quieres eliminar a {{ user.name }}?
+                </p>
+                <button class="button-danger" type="button" (click)="confirmDelete(user)">
+                  Sí, eliminar
+                </button>
+                <button class="button-secondary" type="button" (click)="cancelDelete()">
+                  Cancelar
+                </button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
     </article>
   </div>
 </section>

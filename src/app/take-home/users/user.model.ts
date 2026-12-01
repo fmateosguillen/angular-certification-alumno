@@ -7,4 +7,8 @@ export interface User {
   readonly role: UserRole;
 }
 
-export type UserDraft = Omit<User, 'id'>;
+export interface UserDraft {
+  name: string;
+  email: string;
+  role: UserRole;
+}

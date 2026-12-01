@@ -10,6 +10,151 @@
   gap: 12px;
 }
 
+.user-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.user-form h3 {
+  margin: 0;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.user-form button:focus-visible,
+.starter-list button:focus-visible {
+  outline: 3px solid #6d28d9;
+  outline-offset: 2px;
+}
+
+.form-field [aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.field-errors {
+  margin: 0;
+  padding-left: 20px;
+  color: #b42318;
+}
+
+.user-form button {
+  min-height: 44px;
+  justify-self: start;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #5b21b6;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-form button:hover {
+  background: #4c1d95;
+}
+
+.form-actions,
+.user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-actions {
+  margin-left: auto;
+}
+
+.user-form .button-secondary,
+.starter-list .button-secondary {
+  border: 1px solid var(--border);
+  background: white;
+  color: #1f2937;
+}
+
+.user-form .button-secondary:hover,
+.starter-list .button-secondary:hover {
+  background: #eef2f7;
+}
+
+.starter-list .button-danger {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #b42318;
+  border-radius: 8px;
+  background: white;
+  color: #b42318;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.starter-list .button-danger:hover {
+  background: #fff1f0;
+}
+
+.delete-confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.delete-confirmation p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.form-feedback {
+  min-height: 1.5em;
+  margin: 0;
+  color: #166534;
+}
+
+.starter-list li {
+  flex-wrap: wrap;
+}
+
+.starter-list li > div:first-child {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.starter-list li > div:first-child strong,
+.starter-list li > div:first-child span {
+  overflow-wrap: anywhere;
+}
+
 .starter-list {
   display: grid;
   gap: 9px;
@@ -41,6 +186,7 @@
 
 .checklist {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding-left: 22px;
   line-height: 1.5;
